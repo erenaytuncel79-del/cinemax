@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <title>CINEMAX — Film ve Dizi Dünyası</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">C</span>CINE<span>MAX</span></a>
+    <nav><a class="nav-link active" href="#home">Ana Sayfa</a><a class="nav-link" href="#movies">Filmler</a><a class="nav-link" href="#series">Diziler</a><a class="nav-link" href="#favorites">Listem</a></nav>
+    <div class="top-actions">
+      <label class="search"><span>⌕</span><input id="searchInput" placeholder="Film veya dizi ara..."></label>
+      <button id="authButton" class="outline-btn">Giriş Yap</button>
+      <button id="profileButton" class="profile hidden">M</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section id="hero" class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> CINEMAX ORIGINALS</div>
+        <p class="hero-kicker">SİNEMANIN YENİ ADRESİ</p>
+        <h1>Hikâyenin<br><em>içine dal.</em></h1>
+        <p class="hero-description">En sevdiğin filmler, keşfedilmeyi bekleyen diziler ve unutulmaz hikâyeler tek yerde.</p>
+        <div class="hero-buttons"><button id="heroExplore" class="primary-btn">Keşfet <span>↗</span></button><button id="heroTrailer" class="ghost-btn">▷ Fragmanı İzle</button></div>
+        <div class="hero-meta"><span>✦ Editörün seçimi</span><span>•</span><span>4K deneyim</span><span>•</span><span>Her ekranda</span></div>
+      </div>
+      <div class="hero-art"><div class="hero-orbit"></div><div class="hero-poster" id="heroPoster"></div><div class="floating-note">✦ <b>Haftanın seçimi</b><small>Şimdi keşfet</small></div></div>
+      <div class="hero-bottom"><span>01 <i>/</i> 04</span><div class="hero-progress"><b></b></div><span>ÖNE ÇIKANLAR</span></div>
+    </section>
+
+    <section class="content-section" id="movies">
+      <div class="section-heading"><div><p class="section-overline">SENİN İÇİN SEÇTİK</p><h2>Öne Çıkanlar <span>✦</span></h2></div><a href="#all" class="see-all" id="seeAll">Tümünü gör ↗</a></div>
+      <div id="featuredGrid" class="movie-grid"></div>
+    </section>
+
+    <section class="content-section" id="all">
+      <div class="section-heading"><div><p class="section-overline">KATALOĞU KEŞFET</p><h2>Tüm içerikler</h2></div>
+        <div class="filters"><select id="genreFilter"><option value="">Tüm türler</option></select><select id="typeFilter"><option value="">Film + Dizi</option><option value="movie">Filmler</option><option value="series">Diziler</option></select></div>
+      </div>
+      <div id="movieGrid" class="movie-grid"></div>
+      <p id="emptyState" class="empty hidden">Aramana uygun içerik bulunamadı.</p>
+    </section>
+
+    <section class="content-section" id="series">
+      <div class="section-heading"><div><p class="section-overline">BÖLÜM BÖLÜM HEYECAN</p><h2>Popüler Diziler</h2></div></div>
+      <div id="seriesGrid" class="movie-grid compact-grid"></div>
+    </section>
+
+    <section class="content-section hidden" id="favorites">
+      <div class="section-heading"><div><p class="section-overline">SONRA İZLE</p><h2>Listem</h2></div></div>
+      <div id="favoritesGrid" class="movie-grid"></div>
+    </section>
+
+    <section class="content-section hidden" id="history">
+      <div class="section-heading"><div><p class="section-overline">KALDIĞIN YERDEN</p><h2>İzlemeye devam et</h2></div></div>
+      <div id="historyGrid" class="movie-grid"></div>
+    </section>
+
+    <section id="adminSection" class="content-section hidden">
+      <div class="section-heading"><div><p class="section-overline">YÖNETİM MERKEZİ</p><h2>Admin paneli</h2></div><button id="addMovieBtn" class="primary-btn">+ İçerik ekle</button></div>
+      <div id="adminStats" class="stats-grid"></div>
+      <div id="adminList" class="admin-list"></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">C</span>CINE<span>MAX</span></a><p>İyi hikâyeler, iyi hissettirir.</p><small>© 2026 CINEMAX. Demo platform — yalnızca lisanslı içerik bağlantıları kullanın.</small></footer>
+
+  <div id="modal" class="modal hidden"><div class="modal-backdrop" data-close="1"></div><div class="modal-card"><button class="modal-close" data-close="1">×</button><div id="modalContent"></div></div></div>
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
